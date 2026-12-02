@@ -2,5 +2,7 @@
 
 !app/
 !docker-entrypoint.sh
+!LICENSE
+!README.md
 !pyproject.toml
 !uv.lock

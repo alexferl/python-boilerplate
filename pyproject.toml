@@ -8,45 +8,59 @@ version = "0.0.0"
 description = "Python boilerplate"
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 classifiers = [
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-  "mimesis==18.0.0",
+  "mimesis==22.2.0",
 ]
 
 [dependency-groups]
 dev = [
-  "coverage==7.13.0",
-  "filelock==3.20.1",
-  "mypy==1.19.1",
-  "pre-commit==4.5.1",
-  "ruff==0.14.10",
+  "coverage==7.18.0",
+  "filelock==4.3.2",
+  "mypy==2.4.1",
+  "pre-commit==4.7.0",
+  "ruff==0.17.6",
 ]
 
-[tool.hatch.build.targets.wheel]
-include = [ "app" ]
-exclude = [ "tests*", "tests.*" ]
-
-[tool.hatch.build.targets.sdist]
-include = [ "app" ]
-exclude = [ "tests*", "tests.*" ]
-
-[tool.hatch.build]
-include = [ "LICENSE" ]
+[tool.hatch]
+build.include = [ "LICENSE" ]
+build.targets.wheel.include = [ "app" ]
+build.targets.wheel.exclude = [ "tests*", "tests.*" ]
+build.targets.sdist.include = [ "app" ]
+build.targets.sdist.exclude = [ "tests*", "tests.*" ]
 
 [tool.ruff]
 line-length = 120
-lint.select = [ "I" ] # Enable isort rules
+lint.select = [
+  "B",   # flake8-bugbear
+  "C4",  # flake8-comprehensions
+  "E",   # pycodestyle errors
+  "F",   # pyflakes
+  "I",   # isort
+  "SIM", # flake8-simplify
+  "UP",  # pyupgrade
+  "W",   # pycodestyle warnings
+]
 
 [tool.pyproject-fmt]
 column_width = 120
 indent = 2
 keep_full_version = true
-max_supported_python = "3.14"
+max_supported_python = "3.15"
 
 [tool.mypy]
 ignore_missing_imports = true
+
+[tool.coverage]
+run.source = [ "app" ]
+run.branch = true
+report.exclude_also = [
+  "if __name__ == .__main__.:",
+]
+report.skip_covered = true
+report.show_missing = true

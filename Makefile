@@ -1,6 +1,7 @@
-.PHONY: help dev run build test cover cover-html fmt type pre-commit
+.DEFAULT_GOAL := help
 
-.DEFAULT: help
+.PHONY: help dev run build test cover cover-html fmt lint type pre-commit audit docker-build docker-run
+
 help:
 	@echo "make dev"
 	@echo "	prepare development environment"
@@ -16,14 +17,32 @@ help:
 	@echo "	run tests, coverage and open HTML report"
 	@echo "make fmt"
 	@echo "	run ruff linter and formatter"
+	@echo "make lint"
+	@echo "	run ruff linter and formatter checks"
 	@echo "make type"
 	@echo "	run mypy static type checker"
 	@echo "make pre-commit"
 	@echo "	run pre-commit hooks"
+	@echo "make audit"
+	@echo "	audit dependencies for vulnerabilities"
+	@echo "make docker-build"
+	@echo "	build docker image"
+	@echo "make docker-run"
+	@echo "	run docker image"
 
-dev:
+check-uv:
+ifeq (, $(shell which uv))
+	$(error "uv not in $(PATH), uv (https://docs.astral.sh/uv/) is required")
+endif
+
+check-pre-commit:
+ifeq (, $(shell which pre-commit))
+	$(error "pre-commit not in $(PATH), pre-commit (https://pre-commit.com) is required")
+endif
+
+dev: check-uv check-pre-commit
 	uv sync --all-extras --dev
-	uv run pre-commit install
+	pre-commit install
 
 run:
 	uv run python -m app.main
@@ -47,8 +66,22 @@ fmt:
 	uv run ruff check --fix
 	uv run ruff format
 
+lint:
+	uv run ruff check
+	uv run ruff format --check
+
 type:
 	uv run mypy .
 
-pre-commit:
-	uv run pre-commit run --all-files
+pre-commit: check-pre-commit
+	pre-commit run --all-files
+
+audit:
+	uv lock --check
+	uv audit
+
+docker-build:
+	docker build -t app .
+
+docker-run:
+	docker run --name app --rm app
