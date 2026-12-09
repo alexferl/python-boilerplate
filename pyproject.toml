@@ -21,7 +21,7 @@ dependencies = [
 [dependency-groups]
 dev = [
   "coverage==7.18.0",
-  "filelock==4.3.2",
+  "filelock==4.3.3",
   "mypy==2.4.1",
   "pre-commit==4.7.0",
   "ruff==0.17.6",
