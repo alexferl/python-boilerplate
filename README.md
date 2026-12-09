@@ -1,9 +1,9 @@
-# python-boilerplate
+# python-starter
 
-[![CI](https://github.com/alexferl/python-boilerplate/actions/workflows/test.yaml/badge.svg)](https://github.com/alexferl/python-boilerplate/actions/workflows/test.yaml)
-[![Coverage Status](https://coveralls.io/repos/github/alexferl/python-boilerplate/badge.svg?branch=master)](https://coveralls.io/github/alexferl/python-boilerplate?branch=master)
+[![CI](https://github.com/alexferl/python-starter/actions/workflows/test.yaml/badge.svg)](https://github.com/alexferl/python-starter/actions/workflows/test.yaml)
+[![Coverage Status](https://coveralls.io/repos/github/alexferl/python-starter/badge.svg?branch=master)](https://coveralls.io/github/alexferl/python-starter?branch=master)
 
-A minimalistic, batteries-included Python boilerplate.
+A minimalistic, batteries-included Python starter.
 
 Includes:
 
@@ -23,7 +23,7 @@ Includes:
 ## Using
 
 ```shell
-git clone https://github.com/alexferl/python-boilerplate.git myapp
+git clone https://github.com/alexferl/python-starter.git myapp
 cd myapp
 make dev
 ```

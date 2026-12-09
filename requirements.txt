@@ -17,7 +17,7 @@ identify==2.6.4
 librt==0.17.0 ; platform_python_implementation != 'PyPy'
     # via mypy
 mimesis==22.2.0
-    # via python-boilerplate
+    # via python-starter
 mypy==2.4.1
 mypy-extensions==1.2.0
     # via
